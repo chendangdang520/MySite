@@ -709,57 +709,171 @@ a {
 
 .drawing-gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
   margin-top: 30px;
 }
 
 .drawing-tile {
+  padding: 0;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
+  border-radius: 12px;
   background: #111;
+  cursor: pointer;
+  text-align: left;
 }
 
-.drawing-tile img,
-.drawing-placeholder {
+.drawing-media {
   display: block;
   width: 100%;
-  aspect-ratio: 0.72;
+  aspect-ratio: 0.9;
   object-fit: cover;
-}
-
-.drawing-placeholder {
-  display: grid;
-  place-items: center;
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
-    #0d0d0d;
-}
-
-.drawing-placeholder span {
-  color: rgba(242, 242, 238, 0.74);
-  font-size: 14px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  background: #0d0d0d;
 }
 
 .drawing-caption {
-  padding: 16px 18px 18px;
+  padding: 12px 14px 14px;
 }
 
 .drawing-caption strong {
   display: block;
   color: #fff;
-  font-size: 18px;
+  font-size: 15px;
 }
 
 .drawing-caption span {
   display: block;
+  margin-top: 6px;
+  color: rgba(242, 242, 238, 0.56);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.analysis-card {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: #101010;
+  cursor: pointer;
+  text-align: left;
+}
+
+.analysis-card-cover {
+  min-height: 190px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), transparent 38%),
+    #101010;
+}
+
+.analysis-card-cover span {
+  color: #fff;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.analysis-card-cover small {
+  color: rgba(242, 242, 238, 0.56);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.analysis-card-cover--design {
+  background:
+    linear-gradient(145deg, rgba(236, 72, 153, 0.18), transparent 40%),
+    linear-gradient(160deg, rgba(82, 39, 255, 0.22), #101010 72%);
+}
+
+.analysis-card-cover--design small {
+  color: rgba(242, 242, 238, 0.66);
+}
+
+.analysis-card-body {
+  padding: 14px 18px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.analysis-card-body strong {
+  display: block;
+  color: #fff;
+  font-size: 18px;
+}
+
+.analysis-card-body span {
+  display: block;
   margin-top: 8px;
   color: rgba(242, 242, 238, 0.56);
+  font-size: 13px;
+}
+
+.preview-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(18px);
+}
+
+.preview-panel {
+  position: relative;
+  width: min(1120px, calc(100vw - 48px));
+  max-height: calc(100vh - 56px);
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: #080808;
+}
+
+.preview-panel--pdf {
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-frame {
+  width: 100%;
+  height: min(76vh, 860px);
+  border: 0;
+  background: #0d0d0d;
+}
+
+.preview-media {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 180px);
+  object-fit: contain;
+  background: #0d0d0d;
+}
+
+.preview-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.preview-caption strong {
+  color: #fff;
+  font-size: 18px;
+}
+
+.preview-caption span {
+  color: rgba(242, 242, 238, 0.6);
   font-size: 14px;
-  line-height: 1.6;
 }
 
 .project-modal-cover {
@@ -857,3 +971,5 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+

@@ -49,28 +49,40 @@ const projects = [
 ];
 
 const drawingGallery = [
-  {
-    title: "阿格莱雅",
-    image: "/media/agaleya.jpg",
-    note: "主封面作品",
-  },
-  {
-    title: "作品 02",
-    image: null,
-    note: "后续可替换为你的另一张绘画作品",
-  },
-  {
-    title: "作品 03",
-    image: null,
-    note: "后续可替换为你的另一张绘画作品",
-  },
-  {
-    title: "作品 04",
-    image: null,
-    note: "后续可替换为你的另一张绘画作品",
-  },
+  { title: "阿格莱雅", src: "/media/agaleya.jpg", mediaType: "image", note: "主封面作品" },
+  { title: "爱莉希雅 1", src: "/media/artworks/爱莉希雅1.mp4", mediaType: "video", note: "绘画视频" },
+  { title: "爱莉希雅 2", src: "/media/artworks/爱莉希雅2.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "八重神子", src: "/media/artworks/八重神子.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "大慈树王", src: "/media/artworks/大慈树王.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "大头 1", src: "/media/artworks/大头1.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "大头 2", src: "/media/artworks/大头2.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "海月", src: "/media/artworks/海月.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "幻阙歌", src: "/media/artworks/幻阙歌.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "凯文", src: "/media/artworks/凯文.mp4", mediaType: "video", note: "绘画视频" },
+  { title: "雷电影", src: "/media/artworks/雷电影.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "雷电影 2", src: "/media/artworks/雷电影2.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "丽塔", src: "/media/artworks/丽塔.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "妮露", src: "/media/artworks/妮露.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "珊瑚宫心海", src: "/media/artworks/珊瑚宫心海.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "图书馆", src: "/media/artworks/图书馆.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "王昭君", src: "/media/artworks/王昭君.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "小鹿男", src: "/media/artworks/小鹿男.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "薪炎永燃", src: "/media/artworks/薪炎永燃.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "仲夏夜之梦 1", src: "/media/artworks/仲夏夜之梦1.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "仲夏夜之梦 2", src: "/media/artworks/仲夏夜之梦2.jpg", mediaType: "image", note: "绘画作品" },
+  { title: "仲夏夜之梦 3", src: "/media/artworks/仲夏夜之梦3.jpg", mediaType: "image", note: "绘画作品" },
 ];
 
+const analysisPapers = [
+  { title: "开心消消乐", subtitle: "休闲消除产品拆解", file: "/media/analysis/开心消消乐_休闲消除产品拆解.pdf", pages: 17, note: "休闲消除产品" },
+  { title: "王者荣耀", subtitle: "拆解", file: "/media/analysis/王者荣耀_拆解.pdf", pages: 20, note: "MOBA 体验拆解" },
+  { title: "阴阳师", subtitle: "长线运营与游戏体验拆解", file: "/media/analysis/阴阳师_长线运营与游戏体验拆解.pdf", pages: 18, note: "长线运营拆解" },
+  { title: "原神", subtitle: "长线运营与游戏体验拆解", file: "/media/analysis/原神_长线运营与游戏体验拆解.pdf", pages: 25, note: "长线运营拆解" },
+];
+
+const designPapers = [
+  { title: "星阙之下", subtitle: "1.0 个人设计案", file: "/media/design/星阙之下_1.0.pdf", pages: 1, note: "个人设计案" },
+];
 const strengths = [
   {
     icon: Brush,
@@ -96,6 +108,8 @@ const strengths = [
 
 function App() {
   const [activeProject, setActiveProject] = useState(null);
+  const [previewItem, setPreviewItem] = useState(null);
+  const [pdfPreview, setPdfPreview] = useState(null);
 
   return (
     <main className="site-shell">
@@ -105,8 +119,15 @@ function App() {
       <Strengths />
       <Contact />
       {activeProject ? (
-        <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
+        <ProjectModal
+          project={activeProject}
+          onClose={() => setActiveProject(null)}
+          onPreview={setPreviewItem}
+          onOpenPdf={setPdfPreview}
+        />
       ) : null}
+      {previewItem ? <ArtworkPreview item={previewItem} onClose={() => setPreviewItem(null)} /> : null}
+      {pdfPreview ? <PdfPreview item={pdfPreview} onClose={() => setPdfPreview(null)} /> : null}
     </main>
   );
 }
@@ -250,7 +271,7 @@ function Profile() {
   );
 }
 
-function FeaturedProjects() {
+function FeaturedProjects({ onOpenProject }) {
   return (
     <section className="projects-section" id="projects">
       <div className="container">
@@ -283,16 +304,14 @@ function FeaturedProjects() {
               }
             >
               <article
-                className={`project-card ${project.kind === "drawing" ? "project-card--clickable" : ""}`}
-                onClick={() => {
-                  if (project.kind === "drawing") setActiveProject(project);
-                }}
-                role={project.kind === "drawing" ? "button" : undefined}
-                tabIndex={project.kind === "drawing" ? 0 : undefined}
+                className="project-card project-card--clickable"
+                onClick={() => onOpenProject(project)}
+                role="button"
+                tabIndex={0}
                 onKeyDown={(event) => {
-                  if (project.kind === "drawing" && (event.key === "Enter" || event.key === " ")) {
+                  if (event.key === "Enter" || event.key === " ") {
                     event.preventDefault();
-                    setActiveProject(project);
+                    onOpenProject(project);
                   }
                 }}
               >
@@ -343,7 +362,7 @@ function Strengths() {
   );
 }
 
-function ProjectModal({ project, onClose }) {
+function ProjectModal({ project, onClose, onPreview, onOpenPdf }) {
   if (!project) return null;
 
   return (
@@ -359,51 +378,103 @@ function ProjectModal({ project, onClose }) {
             {project.kind === "drawing"
               ? "这是你的绘画作品集入口。后面你把其它绘画作品发我，我可以直接继续补进这个画廊。"
               : project.kind === "analysis"
-                ? "这里放你的游戏拆解文件入口，后续也可以改成章节目录或文档目录。"
-                : "这里放你的个人设计案入口，后续可继续补充玩法、关卡、数值和系统图。"}
+                ? "这里收纳你的四份拆解案，点卡片即可打开 PDF。"
+                : "这里收纳你的个人设计案，点卡片即可打开 PDF。"}
           </p>
         </div>
 
         {project.kind === "drawing" ? (
           <div className="drawing-gallery">
             {drawingGallery.map((item) => (
-              <article className="drawing-tile" key={item.title}>
-                {item.image ? (
-                  <img src={item.image} alt={item.title} />
+              <button
+                className="drawing-tile"
+                key={item.title}
+                type="button"
+                onClick={() => onPreview?.(item)}
+              >
+                {item.mediaType === "video" ? (
+                  <video className="drawing-media" src={item.src} playsInline muted preload="metadata" />
                 ) : (
-                  <div className="drawing-placeholder">
-                    <span>{item.title}</span>
-                  </div>
+                  <img className="drawing-media" src={item.src} alt={item.title} loading="lazy" />
                 )}
                 <div className="drawing-caption">
                   <strong>{item.title}</strong>
                   <span>{item.note}</span>
                 </div>
-              </article>
+              </button>
             ))}
           </div>
+        ) : project.kind === "analysis" ? (
+          <div className="analysis-grid">
+            {analysisPapers.map((paper) => (
+              <button className="analysis-card" type="button" key={paper.title} onClick={() => onOpenPdf?.(paper)}>
+                <div className="analysis-card-cover">
+                  <span>{paper.title}</span>
+                  <small>{paper.note}</small>
+                </div>
+                <div className="analysis-card-body">
+                  <strong>{paper.subtitle}</strong>
+                  <span>{paper.pages} 页 PDF</span>
+                </div>
+              </button>
+            ))}
+          </div>        ) : (
+          <div className="analysis-grid">
+            {designPapers.map((paper) => (
+              <button className="analysis-card" type="button" key={paper.title} onClick={() => onOpenPdf?.(paper)}>
+                <div className="analysis-card-cover analysis-card-cover--design">
+                  <span>{paper.title}</span>
+                  <small>{paper.note}</small>
+                </div>
+                <div className="analysis-card-body">
+                  <strong>{paper.subtitle}</strong>
+                  <span>{paper.pages} 页 PDF</span>
+                </div>
+              </button>
+            ))}
+          </div>        )}
+      </div>
+    </div>
+  );
+}
+
+function ArtworkPreview({ item, onClose }) {
+  if (!item) return null;
+
+  return (
+    <div className="preview-backdrop" role="dialog" aria-modal="true" aria-label={item.title} onClick={onClose}>
+      <div className="preview-panel" onClick={(event) => event.stopPropagation()}>
+        <button className="project-modal-close" type="button" onClick={onClose} aria-label="关闭预览">
+          ×
+        </button>
+        {item.mediaType === "video" ? (
+          <video className="preview-media" src={item.src} controls autoPlay playsInline />
         ) : (
-          <div className="project-modal-cover">
-            <div className={`project-modal-cover-visual ${project.kind === "analysis" ? "analysis" : "design"}`}>
-              <span>{project.title}</span>
-              <small>{project.kind === "analysis" ? "游戏拆解" : "个人设计案"}</small>
-            </div>
-            <div className="project-modal-notes">
-              <article>
-                <strong>内容方向</strong>
-                <p>
-                  {project.kind === "analysis"
-                    ? "核心循环、关卡节奏、资源流转、商业化与玩家反馈。"
-                    : "玩法目标、系统规则、配置字段、验证指标与落地风险。"}
-                </p>
-              </article>
-              <article>
-                <strong>当前状态</strong>
-                <p>暂时先用网页封面呈现，后续如果你有 PDF 截图，我可以继续换成更像文件封面的版本。</p>
-              </article>
-            </div>
-          </div>
+          <img className="preview-media" src={item.src} alt={item.title} />
         )}
+        <div className="preview-caption">
+          <strong>{item.title}</strong>
+          <span>{item.note}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PdfPreview({ item, onClose }) {
+  if (!item) return null;
+
+  return (
+    <div className="preview-backdrop" role="dialog" aria-modal="true" aria-label={item.title} onClick={onClose}>
+      <div className="preview-panel preview-panel--pdf" onClick={(event) => event.stopPropagation()}>
+        <button className="project-modal-close" type="button" onClick={onClose} aria-label="关闭预览">
+          ×
+        </button>
+        <iframe className="pdf-frame" src={item.file} title={item.title} />
+        <div className="preview-caption">
+          <strong>{item.title} · {item.subtitle}</strong>
+          <span>{item.pages} 页 PDF</span>
+        </div>
       </div>
     </div>
   );
@@ -430,3 +501,4 @@ function Contact() {
 }
 
 export default App;
+
