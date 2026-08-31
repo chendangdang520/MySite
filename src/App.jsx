@@ -15,9 +15,9 @@ import ProfileCard from "./components/ProfileCard.jsx";
 const navItems = ["首页", "个人经历", "精选项目", "个人优势", "联系"];
 
 const stats = [
-  { value: "18+", label: "作品与拆解沉淀" },
-  { value: "6", label: "完整策划案方向" },
-  { value: "3", label: "核心能力模块" },
+  { value: "20+", label: "作品与拆解沉淀" },
+  { value: "1", label: "完整策划案方向" },
+  { value: "4", label: "核心能力模块" },
   { value: "2026", label: "持续更新" },
 ];
 
@@ -501,4 +501,5 @@ function Contact() {
 }
 
 export default App;
+
 
