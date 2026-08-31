@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="abstract dark technology background">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#071014"/>
+      <stop offset="0.52" stop-color="#0a0d12"/>
+      <stop offset="1" stop-color="#050609"/>
+    </linearGradient>
+    <radialGradient id="cyan" cx="42%" cy="42%" r="48%">
+      <stop offset="0" stop-color="#7fe7f3" stop-opacity="0.42"/>
+      <stop offset="0.4" stop-color="#208398" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gold" cx="78%" cy="25%" r="42%">
+      <stop offset="0" stop-color="#d6a45b" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#cyan)"/>
+  <rect width="1920" height="1080" fill="url(#gold)"/>
+  <g opacity="0.22">
+    <path d="M0 812 C290 720 480 874 766 760 C1042 650 1190 454 1510 516 C1674 548 1798 626 1920 594" fill="none" stroke="#9fe8f4" stroke-width="2"/>
+    <path d="M0 892 C328 810 560 946 836 830 C1120 711 1222 566 1538 622 C1716 654 1816 718 1920 706" fill="none" stroke="#ffffff" stroke-width="1"/>
+    <path d="M0 720 C260 668 518 772 812 674 C1038 599 1208 388 1448 422 C1642 449 1752 526 1920 498" fill="none" stroke="#d6a45b" stroke-width="1"/>
+  </g>
+  <g opacity="0.18">
+    <path d="M430 180h1010v640H430z" fill="none" stroke="#ffffff"/>
+    <path d="M510 245h850v510H510z" fill="none" stroke="#9fe8f4"/>
+    <path d="M610 320h650v370H610z" fill="none" stroke="#ffffff"/>
+  </g>
+  <g filter="url(#blur)" opacity="0.34">
+    <circle cx="760" cy="470" r="88" fill="#9fe8f4"/>
+    <circle cx="1205" cy="388" r="62" fill="#d6a45b"/>
+  </g>
+  <g opacity="0.11">
+    <path d="M0 0h1920v1080H0z" fill="none"/>
+    <g stroke="#ffffff" stroke-width="1">
+      <path d="M0 180h1920M0 360h1920M0 540h1920M0 720h1920M0 900h1920"/>
+      <path d="M240 0v1080M480 0v1080M720 0v1080M960 0v1080M1200 0v1080M1440 0v1080M1680 0v1080"/>
+    </g>
+  </g>
+</svg>
