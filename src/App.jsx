@@ -76,6 +76,7 @@ const drawingGallery = [
 const analysisPapers = [
   { title: "开心消消乐", subtitle: "休闲消除产品拆解", file: "/media/analysis/开心消消乐_休闲消除产品拆解.pdf", pages: 17, note: "休闲消除产品" },
   { title: "王者荣耀", subtitle: "拆解", file: "/media/analysis/王者荣耀_拆解.pdf", pages: 20, note: "MOBA 体验拆解" },
+  { title: "王者荣耀商业化", subtitle: "皮肤、战令、礼包与无双祈愿分析", file: "/media/analysis/王者荣耀商业化内容拆解_皮肤战令礼包与无双祈愿分析.pdf", pages: 21, note: "商业化内容拆解" },
   { title: "阴阳师", subtitle: "长线运营与游戏体验拆解", file: "/media/analysis/阴阳师_长线运营与游戏体验拆解.pdf", pages: 18, note: "长线运营拆解" },
   { title: "原神", subtitle: "长线运营与游戏体验拆解", file: "/media/analysis/原神_长线运营与游戏体验拆解.pdf", pages: 25, note: "长线运营拆解" },
 ];
@@ -378,7 +379,7 @@ function ProjectModal({ project, onClose, onPreview, onOpenPdf }) {
             {project.kind === "drawing"
               ? "这是你的绘画作品集入口。后面你把其它绘画作品发我，我可以直接继续补进这个画廊。"
               : project.kind === "analysis"
-                ? "这里收纳你的四份拆解案，点卡片即可打开 PDF。"
+                ? "这里收纳你的五份拆解案，点卡片即可打开 PDF。"
                 : "这里收纳你的个人设计案，点卡片即可打开 PDF。"}
           </p>
         </div>
